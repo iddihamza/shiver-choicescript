@@ -1,0 +1,314 @@
+*label chapter_two_start
+
+*temp breathe_chosen false
+
+*page_break Chapter Two: Smoke and Mirrors
+
+The night dragged on long after the Yokai left your door.  
+You stayed planted in that chair, a chain-smoker’s haze curling around you like a ghost.  
+The case file lay open under a single dim lamp, pages covered in your notes and circles that went nowhere.  
+Chains. Rituals. A boy’s empty eyes staring back at you.  
+
+Nothing added up.  
+Not yet.  
+
+By the time the blinds began to bleed thin lines of morning light, you’d lost track of hours.  
+Your scars throbbed like live wires beneath your shirt, a reminder that exhaustion was only one of your problems.  
+
+[b]"Typical night owl,"[/b] the Enigma purred, voice groggy but smug, as though it too had woken from a century-long nap.  
+[i]"Still trying to play detective, runt? Let’s see what you reach for this time."[/i]
+
+---
+
+*choice
+  #Make a cup of tea.
+    You shuffle to the kitchen, fingers brushing against the familiar chipped mug you refuse to throw away.  
+    The kettle’s hiss fills the silence as you pour bitter black tea, your only real comfort.  
+    [i]"Tea? Cute. Like a plaster on a bullet wound."[/i]  
+    *set sanity +2
+    (Sanity +2)
+    *goto autopilot
+
+  #Pour a strong coffee.
+    The smell alone makes your pulse quicken. You grab your favourite cracked French press — a relic from better days — and pour it black.  
+    The first sip burns, but clarity cuts through the fog.  
+    [i]"Caffeine and desperation. Classic."[/i]  
+    *set logic +2
+    (Logic +2)
+    *goto autopilot
+
+  #Light a cigarette.
+    You pull a Dragon Scale stick from your dented tin, tracing the scuffed lid with your thumb.  
+    The smoke curls sharp and bitter as you lean against the counter, breath steadying.  
+    [i]"That’s my boy. Poison for breakfast. I approve."[/i]  
+    *set enigma +1
+    (Enigma +1)
+    *goto autopilot
+
+  #Just stand there, breathing.
+    You plant your hands on the counter and stay still, the dim kitchen light flickering above you.  
+    The hum of Rookwick seeps through the thin walls — sirens, laughter, a scream cut short.  
+    You block it all out, focusing only on your breath.  
+    Inhale. Exhale. Inhale. Exhale.  
+
+    Eve’s voice flickers in your mind, calm and steady:  
+    [i]"Breathe, Alex. Just breathe."[/i]  
+    For a moment, the storm inside quiets.  
+
+    The Enigma’s voice curls through your skull, soft and amused:  
+    [i]"Steady breaths. How disciplined.  
+    She would’ve liked that…  
+    Shame it won’t help."[/i]  
+
+    *set willpower +2
+    *set sanity +1
+    *set enigma -1
+    (Willpower +2, Sanity +1, Enigma -1)
+    *set breathe_chosen true
+    *goto autopilot
+
+---
+
+*label autopilot
+*if breathe_chosen
+    You stand steady, grounding yourself as she once taught you.  
+    This isn’t habit; it’s defiance. For a moment, the world feels still.  
+    *goto autopilot_continue
+*else
+    You don’t remember making the drink, or lighting the smoke.  
+    Your hands worked on instinct, dragging you through the motions like a puppet on strings.  
+    The kitchen falls quiet again, the faint click of the kettle or the soft rasp of a lighter echoing in the silence.  
+    *goto autopilot_continue
+
+---
+
+*label autopilot_continue
+You settle back at your desk, your chosen ritual — a warm mug, a cigarette, or nothing but silence — grounding you.  
+It doesn’t stop the pounding in your skull.  
+
+Outside, Rookwick hums under a layer of snow and neon,  
+a predator stretching in its cage.  
+
+The case file waits.  
+The Enigma chuckles softly in your head.  
+[i]"And here we go again."[/i]
+
+---
+
+*label investigation_setup
+
+You push the ashtray aside and pull the case file closer, its edges worn from obsessive flipping.  
+Kingsley’s lifeless eyes glare at you from a glossy photo. The sigils painted around his body form a message,  
+but it’s written in a language only predators understand.  
+
+The Enigma whispers lazily:  
+[i]"You’re circling, runt. Same pages. Same blood. Think staring harder will make sense crawl out of ink?"[/i]  
+
+You ignore it, flipping to the crime scene notes.  
+
+*temp clue_ghostkid false
+*temp clue_message false
+*temp clue_exodus false
+
+---
+
+*choice
+  #Start with Kingsley’s background.
+    *goto kingsley_file
+  #Scrutinise the photographs.
+    *goto crime_photos
+  #Study the ritual markings.
+    *goto ritual_symbols
+
+---
+
+*label kingsley_file
+Bryan Kingsley. Nineteen. No registry. No debts. No school records.  
+His existence is a blank page.
+
+*if (logic >= 6)
+    Someone scrubbed him clean on purpose. Not amateur work.  
+    *set clue_ghostkid true
+    *set logic +1
+    (Logic +1, Clue: Ghost Kid)
+    The Enigma chuckles softly:  
+    [i]"A ghost, eh? I like ghosts."[/i]
+    *goto investigation_loop
+*else
+    The emptiness gnaws at you. A blank life like this means power, not coincidence.  
+    The Enigma hisses a laugh:  
+    [i]"Big brain and nothing to show. Sad."[/i]
+    *set intuition +1
+    (Intuition +1)
+    *goto investigation_loop
+
+---
+
+*label crime_photos
+You spread the photos across your desk. The angles are perfect. Lighting precise.  
+These weren’t crime scene shots; they were [i]art[/i].
+
+*if (intuition >= 6)
+    Someone staged this. Wanted it to be seen. Wanted it to haunt you.  
+    *set clue_message true
+    *set intuition +1
+    (Intuition +1, Clue: Message)
+    [i]"They’re playing with you,"[/i] the Enigma whispers, voice thick with delight.
+    *goto investigation_loop
+*else
+    The scene gnaws at your nerves, but the meaning slips through your fingers.  
+    The Enigma laughs low.  
+    [i]"Pretty pictures, runt. Shame you’re too thick to read ‘em."[/i]
+    *set enigma +1
+    (Enigma +1)
+    *goto investigation_loop
+
+---
+
+*label ritual_symbols
+The circle sprawled beneath Kingsley’s body hums with intent.  
+It wasn’t improvised; it was [i]crafted[/i].
+
+*if (logic >= 7)
+    Exodus craftsmanship. This wasn’t a random killing — this was a ritual node.  
+    *set clue_exodus true
+    *set logic +1
+    (Logic +1, Clue: Exodus)
+    [i]"See? You’re not completely useless,"[/i] the Enigma sneers.  
+    *goto investigation_loop
+*elseif (intuition >= 7)
+    You’ve seen this style before. It itches at the edge of memory.  
+    [i]"It’s familiar, isn’t it?"[/i] the Enigma teases.  
+    *set intuition +1
+    (Intuition +1)
+    *goto investigation_loop
+*else
+    The markings blur together like smudged ink.  
+    The Enigma cackles softly:  
+    [i]"A shame. This one would’ve been obvious to me."[/i]
+    *set enigma +1
+    (Enigma +1)
+    *goto investigation_loop
+
+---
+
+*label investigation_loop
+*choice
+  #Start with Kingsley’s background.
+    *goto kingsley_file
+  #Scrutinise the photographs.
+    *goto crime_photos
+  #Study the ritual markings.
+    *goto ritual_symbols
+  #Connect the dots and move forward.
+    *goto deduction
+
+---
+
+*label deduction
+You lean back in your chair, rubbing your temples as the clues piece themselves together.  
+The cigarette in your hand burns low, its ember glowing like an accusation.  
+
+*temp insight_text ""
+
+*if clue_ghostkid
+    *set insight_text &"Kingsley’s life wasn’t forgotten — it was scrubbed. Someone powerful wanted him gone. "
+*if clue_message
+    *set insight_text &"Those photos weren’t just evidence. They were staged. A taunt. "
+*if clue_exodus
+    *set insight_text &"The sigils scream Exodus craftsmanship. You’re walking into something ancient and dangerous. "
+
+${insight_text}
+
+The Enigma hums softly, voice dripping with amusement:  
+[i]"Three little puzzle pieces, runt. But you’ve no idea what picture you’re building."[/i]  
+
+Your stomach twists. Whoever staged this wanted you to see it.  
+They wanted [i]you[/i] on this case.  
+
+It’s time to decide your next move.  
+
+---
+
+*choice
+  #Play it safe. Call Tony, gather intel first.
+    *goto plan_safe
+  #Move fast. Go in solo, no backup.
+    *goto plan_fast
+  #Balanced. Call Tony but head out immediately.
+    *goto plan_balanced
+
+---
+
+*label plan_safe
+You dial Tony. The line crackles, jazz faint in the background.  
+> [i]"Blackwood. Sound tired, bredrin. What ya diggin’ for tonight?"[/i]  
+
+You trade whispers and names, sliding intel back and forth like poker chips.  
+Tony’s tone sharpens when you mention Exodus.  
+> [i]"Dangerous game ya playin’, Alex. Watch ya step."[/i]  
+
+By the time you hang up, your flat feels colder —  
+like the city’s eavesdropping on your every breath.  
+
+*goto scene_transition
+
+---
+
+*label plan_fast
+You grab your coat and holster your revolver. The phone buzzes.  
+Tony’s name lights up the screen.  
+
+You let it ring.  
+The city’s pulse is faster tonight — the kind of tempo that gets people killed.  
+
+You step outside, collar high, cigarette lit,  
+already walking into jaws you can’t see.  
+
+*goto scene_transition
+
+---
+
+*label plan_balanced
+Tony chuckles low when you tell him you’re moving.  
+> [i]"Still runnin’, detective. Brave or stupid… jury’s out."[/i]  
+
+He rattles off intel between drags of a cigarette:  
+> [i]"Kingsley scrubbed. Exodus marks. Streets buzzin’ like a wasp nest.  
+Careful, mi bredrin. Rookwick smell blood tonight."[/i]  
+
+The warmth in his voice doesn’t soften the warning.  
+You hang up, hand lingering on the phone. The streets outside are whispering your name.  
+
+*goto scene_transition
+
+---
+
+*label scene_transition
+*page_break
+
+The streets of Rookwick stretch like scars under a bruised sky.  
+Every neon flicker feels like a watching eye;  
+every alley exhales frost like it’s warning you away.  
+
+Somewhere in the distance, church bells toll — too slow, too heavy.  
+The whole city feels like it’s [i]waiting[/i].  
+
+The Enigma hums in your skull, voice dripping like oil:  
+[i]"Oh, good. I was getting bored."[/i]
+
+---
+
+*choice
+  #Head to Tony’s Tavern.
+    The Cinnamon Merchant will have answers — or at least a drink strong enough to make you forget the questions.  
+    *goto_scene shiver3_tony
+
+  #Make a detour to the crime scene.
+    Apex Valley. The perfect place for secrets and blood rituals.  
+    *goto_scene shiver3_crimescene
+
+  #Take a moment to regroup at your flat.
+    Ignoring Tony’s warnings about surveillance, you head home.  
+    Sometimes it’s easier to think surrounded by familiar ghosts.  
+    *goto_scene shiver3_apartment

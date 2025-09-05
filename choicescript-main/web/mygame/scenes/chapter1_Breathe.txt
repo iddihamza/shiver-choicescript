@@ -1,0 +1,215 @@
+*label prologue
+*page_break Rookwick: City of the Veil
+
+Rookwick.
+A frozen city where monsters wear suits, magic hums in the streetlights,
+and secrets are buried beneath layers of neon snow.
+
+I’m Alexander Blackwood.
+Detective. Curse-bearer. Survivor.
+
+They call me [b]The Enigma Child[/b] — the only survivor of a government experiment that tried to fuse human hosts with a cosmic parasite.
+The parasite found its home. It whispers in my head, courses through my veins with corruption and power.
+
+Eve Skyloft raised me after they abandoned us.
+Taught me how to fight back. How to survive this city’s teeth. Made me into the man, the detective I am today.
+
+Now I take cases no one else touches: occult killings, demonic politics,
+and the quiet wars waged in Rookwick’s alleys.
+It’s how I stay sane.
+Or try to.
+
+But even a man like me has nightmares.
+And this one… [i]feels real[/i].
+
+*page_break
+*goto nightmare_start
+
+*label nightmare_start
+*page_break Chapter One: Breathe
+
+Darkness.
+The kind that seeps under your nails and clogs your lungs.
+
+You’re a child again. Knees in broken glass. Blood streaking the floor.
+Your hands tremble, shredded. The smell of iron makes you gag.
+
+The voice slithers into your skull.
+
+> [i]"Wakey, wakey, runt."[/i]
+Soft laughter follows, low and cruel.
+> [i]"You remember this, don’t you? The glass. The blood. Their faces. All yours, Alex."[/i]
+> [i]"You call it a nightmare, but I call it home."[/i]
+> [i]"Every scream in this room is a memory… and you made every one of them."[/i]
+
+The corpses around you don’t move,
+but their glassy eyes lock on you. Silent accusations.
+
+*choice
+  #Calm down and think (Logic)
+    Over the years, you’ve replayed this day in your head a thousand times.
+    The spatter patterns. The glass angles. The way they fell.
+    You’ve memorized every detail.
+
+    And this? This isn’t it.
+    The shadows fall wrong. A window is missing. Even the copper scent is muted.
+    Enigma is twisting your memories.
+
+    *set logic +3
+    *set willpower +2
+    The Enigma chuckles, smooth and amused.
+    > [i]"Ah, the detective. Always cataloging.
+    But how do you know what’s real anymore, runt?"[/i]
+    *goto corpses_move
+
+  #"Something doesnt feel right" (Intuition)
+    The fear feels staged.
+    Someone’s pulling strings, pressing your buttons,
+    savoring your fear.
+
+    *set intuition +3
+    *set sanity +2
+    The Enigma hums with delight.
+    > [i]"Mmm. Clever boy. You always taste better
+    when you know you’re being hunted."[/i]
+    *goto corpses_move
+
+  #Call out for help. (Trauma/Enigma)
+    Your voice cracks like a child’s, shattering the silence.
+    The echo that comes back is pitiful — a reflection of your own desperation.
+
+    *set trauma +3
+    *set enigma +3
+    > [i]"Ahh, music to my ears. Desperation always tastes the sweetest."[/i]
+    *goto corpses_move
+
+  #Curl up and hide. (Control/Trauma)
+    You cover your ears and squeeze your eyes shut, forcing yourself into stillness.
+    Each breath is measured, rigid — an attempt at control. But sobs leak through despite your efforts.
+
+    *set control +3
+    *set trauma +3
+    > [i]"Hide all you like. I’ll still see you, boy."[/i]
+    *goto corpses_move
+
+*label corpses_move
+The corpses twitch. Heads snap toward you, jaws cracking too wide.
+They whisper your name in overlapping voices:
+
+> [i]"Alex…"[/i]
+> [i]"You killed us."[/i]
+
+*choice
+  #Examine the corpses. (Logic/Control)
+    You force yourself to focus on details — the wounds, the patterns, the brutality.
+    Cold analysis steadies your breath. Just as Eve taught me.
+    *set logic +2
+    *set control +2
+    > [i]"You think you’re clever. But I’m the only witness who never lies."[/i]
+    *goto enigma_choice
+
+  #Listen carefully. (Intuition/Control)
+    You narrow your focus to the whispers, tuning everything else out.
+    The voices blur until you realize they are your own thoughts, bent and repeated.
+    *set intuition +2
+    *set control +2
+    > [i]"Clever boy. I only repeat what’s already in your head."[/i]
+    *goto enigma_choice
+
+  #Beg them to stop. (Trauma/Enigma)
+    You sob, whispering “stop” over and over, your voice raw with desperation.
+    The laughter sharpens, feeding on your weakness.
+    *set trauma +2
+    *set enigma +2
+    > [i]"Shh, shh. I’m only making you remember."[/i]
+    *goto enigma_choice
+
+  #Attack the nearest corpse. (Chaos)
+    You lash out, swinging wildly. The skull shatters into black mist.
+    The violence feels good — a release of pressure, a burst of reckless energy.
+    *set chaos +3
+    > [i]"Anger suits you. Keep it."[/i]
+    *goto enigma_choice
+
+*label enigma_choice
+The scene freezes.
+The Enigma’s voice slides back in, intimate and soft:
+
+> [i]"Want it to stop, runt?
+I can make the screaming go away.
+Just… let me in."[/i]
+
+*choice
+  #Fight back. (Willpower)
+    *set willpower +1
+    *if (willpower > enigma)
+        You slam a mental door in its face.
+        The corpses flicker and vanish.
+        > [i]"Strong… but you’ll break eventually."[/i]
+        *set willpower +2
+        *goto nightmare_outcome
+    *else
+        Pain flares in your skull. The voice digs in deeper.
+        > [i]"I said please. That counts."[/i]
+        *set enigma +2
+        *set sanity -1
+    *goto nightmare_outcome
+
+  #Let it in. (Enigma)
+    *set enigma +1
+    You let the voice pour through you like black water.
+    The corpses bow, whispering your name.
+    > [i]"Thats better, isn't it?."[/i]
+    *set enigma +3
+    *set sanity -2
+    *goto nightmare_outcome
+
+*label nightmare_outcome
+*if (sanity > trauma) and (willpower > enigma)
+    *set mental_state "grounded"
+    *goto lucid_wakeup
+*else
+    *set mental_state "shaken"
+    *goto broken_wakeup
+
+*label lucid_wakeup
+The scene shatters like glass.
+You hear her voice — Eve’s voice — soft and steady:
+
+> [i]"Breathe, Alex. Breathe."[/i]
+
+You inhale. Hold. Exhale.
+The shadows retreat, beaten back by memory.
+You wake with steady hands and a detective’s clarity.
+
+*goto chapter_one_intro
+
+*label broken_wakeup
+The Enigma hums like a lullaby as the corpses fade.
+
+> [i]"There, there. See? I can protect you.
+You’re safe with me."[/i]
+
+You jolt awake, gasping, drenched in sweat.
+Your heart pounds like a war drum. The voice lingers, warm and smug.
+You feel its grip tightening.
+
+*goto chapter_one_intro
+
+*label chapter_one_intro
+*page_break Rookwick Morning
+
+The city greets you with cold neon light and the hum of distant traffic.
+Rookwick never really sleeps; it just changes masks.
+
+*if (mental_state = "grounded")
+    You drag yourself from bed, mind sharp despite the nightmare.
+    The memory of Eve’s voice is an anchor.
+    You’ve seen worse nights. You’ll survive this one too.
+*if (mental_state = "shaken")
+    Your hands won’t stop shaking. The Enigma whispers softly,
+    narrating every movement you make.
+    You light a cigarette with trembling fingers.
+
+The scars along your ribs throb like live wires under your shirt.
+The day is only beginning.

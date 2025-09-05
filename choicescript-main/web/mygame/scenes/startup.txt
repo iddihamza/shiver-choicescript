@@ -1,0 +1,26 @@
+*title Shiver: Smoke and Mirrors
+*author Kieran bonsu
+*scene_list
+  startup
+  chapter1_Breathe
+  chapter2_SmokeAndMirrors
+  death
+  ending
+
+*comment Opposed pairs start at 50/50
+*create logic 50
+*create intuition 50
+*create willpower 50
+*create enigma 50
+*create sanity 50
+*create trauma 50
+*create control 50
+*create chaos 50
+*create mental_state ""
+*create player_name "Alexander Blackwood"
+
+*comment Intro text
+Welcome to [i]Shiver[/i]: Noir, supernatural investigation, and psychological warfare.
+
+*page_break
+*goto_scene chapter1_Breathe prologue

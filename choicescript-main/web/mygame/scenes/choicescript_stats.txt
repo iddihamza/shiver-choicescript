@@ -1,0 +1,12 @@
+*stat_chart
+  opposed_pair Logic
+    Intuition
+
+  opposed_pair Willpower
+    Enigma
+
+  opposed_pair Sanity
+    Trauma
+
+  opposed_pair Control
+    Chaos
